@@ -1,2 +1,17 @@
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
+<script lang="ts">
+    import TrackItem from "#lib/components/trackItem.svelte";
+    import type { PageProps } from "./$types";
+
+    const propiedades: PageProps = $props()
+
+</script>
+
+{#each propiedades.data.tracklist  as track}
+
+<TrackItem 
+    {...track}
+
+ />
+
+{/each}
+

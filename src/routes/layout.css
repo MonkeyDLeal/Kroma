@@ -8,6 +8,12 @@
     --color-secondary: #8B5CF6;
     --color-tertiary: #22D3EE;
     --color-neutral: #09091B;
+    --color-off-white: #e2e8f0;
+    --color-gris-lavanda: #94a3b8;
+    --color-gris-muted: #64748b;
+    --color-neon-blue:  #38bdf8;
+    --color-neon-violet: #a855f7;
+    --color-muted-raspberry: #d93d70;
     --font-Jakarta-sans: "Plus Jakarta Sans", sans-serif;
     --font-JetBrains-Mono: "JetBrains Mono", monospace;
 }
