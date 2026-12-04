@@ -5,7 +5,7 @@ const cardPropiedades : Track = $props()
 
 </script>
 
-<div class="group bg-blue-night border-r border-white/5 hover:bg-primary shadow-md hover:shadow-primary py-2 rounded-lg w-36 shrink-0 overflow-hidden">
+<div class="group bg-blue-night border-r border-white/5 hover:bg-primary shadow-md hover:shadow-primary py-2 rounded-lg w-36 shrink-0">
     <div class="px-2">
         <img src="{cardPropiedades.artist.image}" alt="" class="w-full h-25 rounded-lg object-cover">
     </div>

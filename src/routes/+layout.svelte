@@ -5,7 +5,8 @@
   import MusicPlayer from "#lib/components/musicPlayer.svelte";
   import Icon from "@iconify/svelte";
   import type { LayoutProps } from "./$types";
-  let { children }: LayoutProps = $props();
+  
+  let { children, data }: LayoutProps = $props();
 </script>
 
 <svelte:head>
@@ -13,7 +14,9 @@
 </svelte:head>
 
 <div class="flex bg-neutral flex-1 min-h-0 overflow-y-auto">
-  <Sidebar />
+
+  <Sidebar artistasList={data.artist} />
+
   <div class="w-full">
     <!--Navbar-->
 

@@ -16,7 +16,7 @@
         <span class="text-primary flex items-center gap-1 text-sm">Ver todos <Icon icon="akar-icons:arrow-right" /></span>
       </div>
 
-      <div class="flex gap-3 justify-center">
+      <div class="flex gap-3 justify-start overflow-scroll pb-5">
         {#each propiedades.data.albumes as musicCard}
         <CardMusic 
           {...musicCard}
@@ -47,7 +47,7 @@
       </div>
 
       <div class="grid grid-cols-2 gap-x-4 gap-y-5">
-        {#each propiedades.data.tracklist as album}
+        {#each propiedades.data.albumes as album}
           <AlbumItem {...album} />
         {/each}
       </div>

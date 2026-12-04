@@ -2,9 +2,11 @@
 import Logo from '../assets/logotipo.png'
 import Icon from "@iconify/svelte";
 
+const propiedades = $props()
+
 </script>
 
-<aside class="h-screen w-xs bg-blue-night border-r border-white/5 flex flex-col">
+<aside class="h-full w-xs bg-blue-night border-r border-white/5 flex flex-col">
     <div class="mx-4 pt-5">
         <img src="{Logo}" alt="" class="w-54 h-18">
     </div>
@@ -23,10 +25,9 @@ import Icon from "@iconify/svelte";
         <span class="uppercase text-muted-raspberry font-JetBrains-Mono text-lg">Artistas rápidos</span>
         <nav>
             <ul class="text-muted-raspberry flex flex-col gap-2 font-JetBrains-Mono">
-                <li class="hover:text-white gap-1.5 hover:bg-primary px-2 py-2 rounded-lg"><img src="" alt="">The Weeknd</li>
-                <li class="hover:text-white gap-1.5 hover:bg-primary px-2 py-2 rounded-lg">Daft Punk</li>
-                <li class="hover:text-white gap-1.5 hover:bg-primary px-2 py-2 rounded-lg">Kavinsky</li>
-                <li class="hover:text-white gap-1.5 hover:bg-primary px-2 py-2 rounded-lg">Carpenter Brut</li>
+            {#each propiedades.artistasList as artista}
+            <li class="hover:text-white gap-1.5 hover:bg-primary px-2 py-2 rounded-lg"><img src="" alt="">{artista.name}</li>    
+            {/each}
             </ul>
         </nav>
     </div>

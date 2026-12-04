@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tracksState } from "#lib/state/track.svelte.ts";
     import Icon from "@iconify/svelte";
 
 
@@ -12,16 +13,16 @@
         <div class="flex flex-1 items-center gap-3 min-w-0">
 
             <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-blue-night">
-                <Icon icon="solar:soundwave-bold" class="text-2xl text-white" />
+               <img src="{tracksState.current?.album.thumbnail}" alt="">
             </div>
 
             <div class="flex min-w-0 flex-col font-Jakarta-sans">
                 <span class="truncate text-sm font-bold text-white">
-                    Go Away Girl Mix
+                    {tracksState.current?.title}
                 </span>
 
                 <span class="truncate text-xs text-white/75">
-                    Swanky Tunes
+                    {tracksState.current?.artist.name}
                 </span>
             </div>
 
