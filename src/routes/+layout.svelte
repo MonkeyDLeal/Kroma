@@ -5,59 +5,92 @@
   import MusicPlayer from "#lib/components/musicPlayer.svelte";
   import Icon from "@iconify/svelte";
   import type { LayoutProps } from "./$types";
-  let { children }: LayoutProps = $props();
+  import { tracksState } from "#lib/state/tracks.svelte.ts";
+
+  let { children, data }: LayoutProps = $props();
+
+  let sidebarOpen = $state(false);
+
+  $effect(() => {
+    tracksState.list = data.tracklist
+  })
 </script>
 
 <svelte:head>
   <link rel="icon" href={favicon} />
 </svelte:head>
 
-<div class="flex bg-neutral flex-1 min-h-0 overflow-y-auto">
-  <Sidebar />
-  <div class="w-full">
-    <!--Navbar-->
+<div class="flex min-h-screen bg-neutral">
 
-    <section class="flex justify-between items-center py-3 px-4">
-      <div class="flex gap-2 pr-5 text-primary text-3xl">
-        <Icon
-          icon="ep:arrow-left"
-          class="p-1 bg-primary rounded-full text-white hover:bg-tertiary"
-        />
-        <Icon
-          icon="ep:arrow-right"
-          class="p-1 bg-primary rounded-full text-white hover:bg-tertiary"
-        />
-      </div>
+  <Sidebar artistasList={data.artist} open={sidebarOpen} onclose={() => (sidebarOpen = false)} />
 
-      <div class="w-full">
-        <form action="search">
-          <input
-            type="text"
-            class="placeholder:text-primary bg-rose-100 opacity-75 rounded-full p-1 w-130 text-tertiary"
-            placeholder="Escribe para buscar canciones, artistas o álbumes..."
-          />
-        </form>
-      </div>
+  <div class="flex min-w-0 flex-1 flex-col">
 
-      <div class="flex gap-2">
-        <div class="flex items-center">
-          <Icon icon="akar-icons:bell" class="text-primary text-3xl" />
-        </div>
+    <header class="sticky top-0 z-30 border-b border-white/5 bg-neutral/80 backdrop-blur-xl">
+      <section class="flex items-center gap-2 px-4 py-3 sm:gap-4 sm:px-6">
 
-        <div
-          class="flex items-center min-w-max bg-blue-night border-r border-white/5 rounded-4xl px-4 py-2"
+        <button
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-gris-lavanda transition hover:bg-white/10 hover:text-white lg:hidden"
+          onclick={() => (sidebarOpen = true)}
+          aria-label="Abrir menú"
         >
-          <Icon icon="boxicons:user" class="text-primary text-4xl" />
-          <div class="flex flex-col">
-            <span class="text-white font-semibold">Victor Leal</span>
-            <span class="uppercase text-primary font-bold">Pro Member</span>
-          </div>
-        </div>
-      </div>
-    </section>
+          <Icon icon="mdi:menu" class="text-2xl" />
+        </button>
 
-    {@render children()}
+        <div class="hidden shrink-0 items-center gap-2 text-white md:flex">
+          <button class="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 transition hover:bg-primary" aria-label="Atrás">
+            <Icon icon="ep:arrow-left" class="text-lg" />
+          </button>
+          <button class="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 transition hover:bg-primary" aria-label="Adelante">
+            <Icon icon="ep:arrow-right" class="text-lg" />
+          </button>
+        </div>
+
+        <form action="search" class="min-w-0 flex-1">
+          <div class="relative">
+            <Icon
+              icon="mdi:magnify"
+              class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-lg text-gris-muted"
+            />
+            <input
+              type="text"
+              name="q"
+              class="w-full rounded-full border border-white/10 bg-surface-2 py-2.5 pl-10 pr-4 text-sm text-off-white placeholder:text-gris-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+              placeholder="Busca canciones, artistas o álbumes..."
+              aria-label="Buscar"
+            />
+          </div>
+        </form>
+
+        <div class="flex shrink-0 items-center gap-2">
+
+          <button
+            class="hidden h-10 w-10 items-center justify-center rounded-full text-gris-lavanda transition hover:bg-white/10 hover:text-white sm:flex"
+            aria-label="Notificaciones"
+          >
+            <Icon icon="akar-icons:bell" class="text-xl" />
+          </button>
+
+          <div class="flex items-center gap-2 rounded-full border border-white/10 bg-surface-2 py-1.5 pl-1.5 pr-3">
+            <div class="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white">
+              <Icon icon="boxicons:user" class="text-xl" />
+            </div>
+            <div class="hidden flex-col leading-tight md:flex">
+              <span class="text-xs font-semibold text-white">Victor Leal</span>
+              <span class="text-[10px] font-bold uppercase tracking-wide text-secondary">Pro Member</span>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+    </header>
+
+    <div class="flex-1 pb-28 lg:pb-32">
+      {@render children()}
+    </div>
 
   </div>
+
   <MusicPlayer />
 </div>

@@ -5,12 +5,16 @@ const cardPropiedades : Track = $props()
 
 </script>
 
-<div class="group bg-blue-night border-r border-white/5 hover:bg-primary shadow-md hover:shadow-primary py-2 rounded-lg w-36 shrink-0 overflow-hidden">
-    <div class="px-2">
-        <img src="{cardPropiedades.artist.image}" alt="" class="w-full h-25 rounded-lg object-cover">
+<div class="group w-36 shrink-0 snap-start overflow-hidden rounded-xl border border-white/5 bg-surface p-2 transition hover:border-primary/40 hover:bg-primary sm:w-40">
+    <div class="aspect-square w-full overflow-hidden rounded-lg">
+        <img
+            src={cardPropiedades.artist.image}
+            alt={cardPropiedades.title}
+            class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+        >
     </div>
-    <div class="px-2 flex flex-col min-w-0 mt-2">
-        <h3 class="text-white text-base font-bold truncate">{cardPropiedades.title}</h3>
-        <span class="text-primary group-hover:text-white text-sm">{cardPropiedades.artist.name}</span>
+    <div class="mt-2 flex min-w-0 flex-col px-1">
+        <h3 class="truncate font-Jakarta-sans text-sm font-bold text-white sm:text-base">{cardPropiedades.title}</h3>
+        <span class="truncate font-Jakarta-sans text-xs text-gris-lavanda transition group-hover:text-white sm:text-sm">{cardPropiedades.artist.name}</span>
     </div>
 </div>
