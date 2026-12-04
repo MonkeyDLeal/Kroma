@@ -1,15 +1,18 @@
 <script lang="ts">
-  import type { Album } from "#lib/types/albumTracks.ts";
+    import type { Album } from "#lib/types/albumTracks.ts";
 
-const albumItem: Album = $props()
+    const albumItem: Album = $props()
 
 </script>
 
-<div class="relative group ">
-    <div class="w-full h-full overflow-hidden rounded-3xl">
-        <img src="{albumItem.image}" alt="" class="rounded-2xl w-full h-full object-cover opacity-50 hover:opacity-100 transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-110">    
-    </div>
-    <div class="absolute left-3 bottom-3">
-        <span class="text-white group-hover:text-tertiary text-3xl font-Jakarta-sans font-bold ">{albumItem.title}</span>
+<div class="group relative aspect-square overflow-hidden rounded-2xl border border-white/5 bg-surface">
+    <img
+        src={albumItem.image}
+        alt={albumItem.title}
+        class="h-full w-full rounded-2xl object-cover opacity-70 transition duration-300 ease-in-out group-hover:scale-105 group-hover:opacity-100"
+    >
+    <div class="absolute inset-0 rounded-2xl bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+    <div class="absolute bottom-2 left-3 right-3 sm:bottom-3">
+        <span class="block truncate font-Jakarta-sans text-base font-bold text-white transition group-hover:text-secondary sm:text-2xl">{albumItem.title}</span>
     </div>
 </div>

@@ -4,17 +4,42 @@
 @plugin '@tailwindcss/typography';
 
 @theme {
-    --color-primary: #FF4D83;
-    --color-secondary: #8B5CF6;
-    --color-tertiary: #22D3EE;
-    --color-neutral: #09091B;
-    --color-off-white: #e2e8f0;
-    --color-gris-lavanda: #94a3b8;
-    --color-gris-muted: #64748b;
-    --color-neon-blue:  #38bdf8;
-    --color-neon-violet: #a855f7;
-    --color-muted-raspberry: #d93d70;
-    --color-blue-night: #1a1a2c;
+    --color-primary: #8B5CF6;
+    --color-secondary: #22D3EE;
+    --color-tertiary: #F472B6;
+    --color-neutral: #08080F;
+    --color-surface: #11111C;
+    --color-surface-2: #191926;
+    --color-off-white: #ECECF4;
+    --color-gris-lavanda: #A0A0B8;
+    --color-gris-muted: #6E6E86;
+    --color-neon-blue: #38BDF8;
+    --color-neon-violet: #A78BFA;
+    --color-muted-raspberry: #A0A0B8;
+    --color-blue-night: #11111C;
     --font-Jakarta-sans: "Plus Jakarta Sans", sans-serif;
     --font-JetBrains-Mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+    html {
+        color-scheme: dark;
+    }
+
+    body {
+        @apply bg-neutral text-off-white font-Jakarta-sans antialiased;
+    }
+
+    ::selection {
+        background-color: color-mix(in oklab, var(--color-primary) 45%, transparent);
+        color: #fff;
+    }
+}
+
+@utility scrollbar-none {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
 }
