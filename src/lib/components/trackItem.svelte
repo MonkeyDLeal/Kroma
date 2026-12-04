@@ -1,24 +1,25 @@
 <script lang="ts">
-    import imgItem from "#lib/assets/images.jpg"
     import Icon from "@iconify/svelte";
     import type { Track } from "#lib/types/track.ts";
 
     const propiedades: Track = $props()
 
+    
+
 </script>
 
-<div class="flex items-center w-full">
-    <div class="flex">
-        <img src="{propiedades.album.thumbnail}" alt="" class="h-32 w-32">
+<div class="group flex justify-between items-center bg-transparent hover:bg-primary 
+rounded-lg px-1 py-2 font-Jakarta-sans ">
+    <div class="flex items-center gap-2 ">
+        <img src="{propiedades.album.thumbnail}" alt="" class="w-11 h-11 rounded-lg">
         <div class="flex flex-col">
-            <span>{propiedades.title}</span>
-            <span>{propiedades.artist.name}</span>
+            <span class="text-white font-semibold">{propiedades.title}</span>
+            <span class="text-muted-raspberry group-hover:text-white text-sm">{propiedades.artist.name}</span>
         </div>
     </div>
-    <div class="flex items-center">
+    <div class="flex items-center gap-2 pl-4 font-Jakarta-sans text-muted-raspberry group-hover:text-white font-semibold">
         <span>2:28</span>
         <span><Icon icon="akar-icons:heart" /></span>
         <span><Icon icon="akar-icons:circle-plus" /></span>
-        <span></span>
     </div>
 </div>
